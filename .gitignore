@@ -1,5 +1,6 @@
 node_modules
 .agents/
+docs/
 skills-lock.json
 dist
 dist-electron
