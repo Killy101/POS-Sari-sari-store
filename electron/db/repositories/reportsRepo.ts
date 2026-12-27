@@ -66,6 +66,7 @@ export const sqliteReportsRepo: ReportsRepository = {
     const netSales = roundCurrency(Number(kpiRow?.net_sales ?? 0));
     const completedTax = roundCurrency(Number(kpiRow?.completed_tax ?? 0));
     const totalCost = roundCurrency(Number(costRow?.total_cost ?? 0));
+    const totalNetGross = roundCurrency(totalCost + netSales);
     const revenueExTax = roundCurrency(netSales - completedTax);
     const totalIncome = roundCurrency(revenueExTax - totalCost);
     const profitMarginPercent =
@@ -368,6 +369,7 @@ export const sqliteReportsRepo: ReportsRepository = {
         refunds: roundCurrency(Number(kpiRow?.refunds ?? 0)),
         netSales,
         totalCost,
+        totalNetGross,
         totalIncome,
         profitMarginPercent,
         totalTransactions: Number(kpiRow?.total_tx ?? 0),

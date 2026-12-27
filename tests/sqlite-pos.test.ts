@@ -1734,6 +1734,10 @@ describe('Post-Review Hardening Regression Suite', () => {
     assert.ok(row);
     assert.equal(roundCurrency(row.profit), -60);
     assert.equal(roundCurrency(summary.kpis.totalIncome), -60);
+    assert.equal(
+      summary.kpis.totalNetGross,
+      roundCurrency(summary.kpis.totalCost + summary.kpis.netSales)
+    );
   });
 
   it('keeps unpaid utang out of amountTendered, rejects split leg method, and omits Tendered on full-utang receipts', async () => {

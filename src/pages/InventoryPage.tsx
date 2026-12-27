@@ -258,8 +258,9 @@ export function InventoryPage() {
   const outCount = allItems.filter((p) => p.stockStatus === 'out_of_stock').length;
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <PageHeader
+        className="mb-0"
         title="Inventory Monitoring"
         description="Monitor stock availability, perform audited stock-ins, adjustments, and physical corrections."
         actions={
@@ -319,14 +320,16 @@ export function InventoryPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid shrink-0 gap-2.5 sm:grid-cols-3">
         <StatCard
+          compact
           title="Total Units on Hand"
           value={formatNumber(totalUnits)}
           subtitle={`Across ${allItems.length} tracked SKUs`}
           icon={Boxes}
         />
         <StatCard
+          compact
           title="Low Stock Items"
           value={formatNumber(lowCount)}
           subtitle="At or below reorder threshold"
@@ -334,6 +337,7 @@ export function InventoryPage() {
           tone="warning"
         />
         <StatCard
+          compact
           title="Out of Stock Items"
           value={formatNumber(outCount)}
           subtitle="Requires replenishment"
@@ -342,9 +346,9 @@ export function InventoryPage() {
         />
       </div>
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="flex min-h-0 flex-1 flex-col p-3.5">
+          <div className="mb-3 grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12">
             <div className="relative sm:col-span-2 lg:col-span-3 xl:col-span-5">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
@@ -470,6 +474,7 @@ export function InventoryPage() {
                 onDelete={(id) => setSoftDeleteIds([id])}
               />
               <TablePagination
+                className="mt-3 shrink-0"
                 page={pagination.page}
                 totalPages={pagination.totalPages}
                 totalItems={pagination.totalItems}

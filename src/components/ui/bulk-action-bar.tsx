@@ -25,7 +25,7 @@ export function BulkActionBar({
   if (selectedCount <= 0) return null;
 
   return (
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-xs">
+    <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-xs">
       <div className="flex items-center gap-2">
         <span className="font-semibold text-red-900">
           {selectedCount} {pluralizeLabel(itemLabel, selectedCount)} selected

@@ -254,8 +254,9 @@ export function CustomersPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <PageHeader
+        className="mb-0"
         title="Customer Ledger"
         description="Register store customers, track utang balances and cash/utang split sales, record repayments, and start POS transactions."
         actions={
@@ -295,32 +296,34 @@ export function CustomersPage() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid shrink-0 gap-2.5 sm:grid-cols-3">
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Registered Customers</p>
-            <p className="mt-1 font-mono text-xl font-bold">{allCustomers.length}</p>
+          <CardContent className="px-3.5 py-2.5">
+            <p className="text-[11px] text-muted-foreground">Registered Customers</p>
+            <p className="mt-0.5 font-mono text-lg font-bold">{allCustomers.length}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Accounts with Utang Balance</p>
-            <p className="mt-1 font-mono text-xl font-bold text-amber-700">{activeUtangAccounts}</p>
+          <CardContent className="px-3.5 py-2.5">
+            <p className="text-[11px] text-muted-foreground">Accounts with Utang Balance</p>
+            <p className="mt-0.5 font-mono text-lg font-bold text-amber-700">
+              {activeUtangAccounts}
+            </p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Total Outstanding Utang</p>
-            <p className="mt-1 font-mono text-xl font-bold text-amber-800">
+          <CardContent className="px-3.5 py-2.5">
+            <p className="text-[11px] text-muted-foreground">Total Outstanding Utang</p>
+            <p className="mt-0.5 font-mono text-lg font-bold text-amber-800">
               {formatCurrency(totalReceivables, symbol)}
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="flex min-h-0 flex-1 flex-col p-3.5">
+          <div className="mb-3 grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
             <div className="relative sm:col-span-2 lg:col-span-6">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
@@ -417,6 +420,7 @@ export function CustomersPage() {
                 onDelete={(id) => setSoftDeleteIds([id])}
               />
               <TablePagination
+                className="mt-3 shrink-0"
                 page={pagination.page}
                 totalPages={pagination.totalPages}
                 totalItems={pagination.totalItems}

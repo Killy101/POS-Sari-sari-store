@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import {
   Banknote,
+  Calculator,
   Download,
   Percent,
   Printer,
@@ -188,14 +189,14 @@ export function AnalyticsReportsPage() {
           </Button>
         </Card>
       ) : loading || !summary ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="h-24 animate-pulse rounded-lg border border-border bg-card" />
           ))}
         </div>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <StatCard
               title="Gross Sales"
               value={formatCurrency(summary.kpis.grossSales, symbol)}
@@ -223,6 +224,13 @@ export function AnalyticsReportsPage() {
               subtitle={`${summary.kpis.completedTransactions} completed sales`}
               icon={TrendingUp}
               tone="success"
+            />
+            <StatCard
+              title="Total Net Gross"
+              value={formatCurrency(summary.kpis.totalNetGross, symbol)}
+              subtitle="Cost + Selling (sold items)"
+              icon={Calculator}
+              tone="info"
             />
           </div>
 

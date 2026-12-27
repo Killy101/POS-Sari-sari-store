@@ -128,8 +128,9 @@ export function StockMovementsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <PageHeader
+        className="mb-0"
         title="Stock Movements Ledger"
         description="Complete append-only audit trail of every inventory change across sales, stock-ins, adjustments, refunds, and voids."
         actions={
@@ -140,9 +141,9 @@ export function StockMovementsPage() {
         }
       />
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-12">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="flex min-h-0 flex-1 flex-col p-3.5">
+          <div className="mb-3 grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-12">
             <div className="relative sm:col-span-2 lg:col-span-4 xl:col-span-4">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
@@ -237,8 +238,8 @@ export function StockMovementsPage() {
             />
           ) : (
             <>
-              <Table>
-                <TableHeader>
+              <Table containerClassName="min-h-0 flex-1 overflow-auto rounded-md border border-border">
+                <TableHeader className="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_hsl(var(--border))]">
                   <TableRow>
                     <TableHead>Reference #</TableHead>
                     <TableHead>Product</TableHead>
@@ -306,6 +307,7 @@ export function StockMovementsPage() {
               </TableBody>
             </Table>
             <TablePagination
+              className="mt-3 shrink-0"
               page={pagination.page}
               totalPages={pagination.totalPages}
               totalItems={pagination.totalItems}

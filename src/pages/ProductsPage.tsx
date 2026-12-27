@@ -237,8 +237,9 @@ export function ProductsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <PageHeader
+        className="mb-0"
         title="Products Catalog"
         description={
           canManage
@@ -277,9 +278,9 @@ export function ProductsPage() {
         }
       />
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="flex min-h-0 flex-1 flex-col p-3.5">
+          <div className="mb-3 grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12">
             <div className="relative sm:col-span-2 lg:col-span-3 xl:col-span-4">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
@@ -420,6 +421,7 @@ export function ProductsPage() {
                 onDelete={(id) => setSoftDeleteIds([id])}
               />
               <TablePagination
+                className="mt-3 shrink-0"
                 page={pagination.page}
                 totalPages={pagination.totalPages}
                 totalItems={pagination.totalItems}

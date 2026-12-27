@@ -69,6 +69,7 @@ export function computeDashboardSummary(input: AnalyticsInput): DashboardSummary
       0
     )
   );
+  const totalNetGross = roundCurrency(totalCost + netSales);
   const revenueExTax = roundCurrency(netSales - completedTax);
   const totalIncome = roundCurrency(revenueExTax - totalCost);
   const profitMarginPercent =
@@ -330,6 +331,7 @@ export function computeDashboardSummary(input: AnalyticsInput): DashboardSummary
       refunds,
       netSales,
       totalCost,
+      totalNetGross,
       totalIncome,
       profitMarginPercent,
       totalTransactions: inRange.length,

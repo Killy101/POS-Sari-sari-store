@@ -306,6 +306,7 @@ export interface DashboardSummary {
     refunds: number;
     netSales: number;
     totalCost: number;
+    totalNetGross: number;
     totalIncome: number;
     profitMarginPercent: number;
     totalTransactions: number;

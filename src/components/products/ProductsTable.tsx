@@ -40,8 +40,8 @@ export function ProductsTable({
   onDelete,
 }: ProductsTableProps) {
   return (
-    <Table>
-      <TableHeader>
+    <Table containerClassName="min-h-0 flex-1 overflow-auto rounded-md border border-border">
+      <TableHeader className="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_hsl(var(--border))]">
         <TableRow>
           {canManage && (
             <TableHead className="w-9">

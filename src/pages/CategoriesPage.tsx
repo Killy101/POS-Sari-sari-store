@@ -278,8 +278,9 @@ export function CategoriesPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <PageHeader
+        className="mb-0"
         title="Product Categories"
         description="Organize your catalog into clear retail departments. Soft-deleted categories can be restored or permanently removed from Trash."
         actions={
@@ -306,9 +307,9 @@ export function CategoriesPage() {
         }
       />
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="mb-4 grid gap-2.5 md:grid-cols-12">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="flex min-h-0 flex-1 flex-col p-3.5">
+          <div className="mb-3 grid shrink-0 gap-2.5 md:grid-cols-12">
             <div className="relative md:col-span-6">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
@@ -388,8 +389,8 @@ export function CategoriesPage() {
             />
           ) : (
             <>
-              <Table>
-                <TableHeader>
+              <Table containerClassName="min-h-0 flex-1 overflow-auto rounded-md border border-border">
+                <TableHeader className="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_hsl(var(--border))]">
                   <TableRow>
                     <TableHead className="w-9">
                       <input
@@ -474,6 +475,7 @@ export function CategoriesPage() {
               </TableBody>
             </Table>
             <TablePagination
+              className="mt-3 shrink-0"
               page={pagination.page}
               totalPages={pagination.totalPages}
               totalItems={pagination.totalItems}
