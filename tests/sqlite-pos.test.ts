@@ -1909,4 +1909,66 @@ describe('Post-Review Hardening Regression Suite', () => {
     assert.equal(isAllowedNavigationUrl(outsideUrl, null, distDir), false);
     assert.throws(() => sanitizeBackupDirectory('C:\\ProgramData\\POS'), /protected system folder/i);
   });
+
+  it('orders inventory with out_of_stock first, then low_stock by lowest quantity, then in_stock', async () => {
+    const cat = await sqliteRepositories.categories.create({ name: 'Restock Test' }, admin);
+    await sqliteRepositories.products.create(
+      {
+        name: 'Alpha Healthy',
+        sku: 'RST-01',
+        categoryId: cat.id,
+        costPrice: 10,
+        sellingPrice: 15,
+        unitOfMeasurement: 'pcs',
+        initialStock: 50,
+        reorderLevel: 5,
+      },
+      admin
+    );
+    await sqliteRepositories.products.create(
+      {
+        name: 'Beta Low 4',
+        sku: 'RST-02',
+        categoryId: cat.id,
+        costPrice: 10,
+        sellingPrice: 15,
+        unitOfMeasurement: 'pcs',
+        initialStock: 4,
+        reorderLevel: 5,
+      },
+      admin
+    );
+    await sqliteRepositories.products.create(
+      {
+        name: 'Gamma Low 1',
+        sku: 'RST-03',
+        categoryId: cat.id,
+        costPrice: 10,
+        sellingPrice: 15,
+        unitOfMeasurement: 'pcs',
+        initialStock: 1,
+        reorderLevel: 5,
+      },
+      admin
+    );
+    await sqliteRepositories.products.create(
+      {
+        name: 'Zeta Out Of Stock',
+        sku: 'RST-04',
+        categoryId: cat.id,
+        costPrice: 10,
+        sellingPrice: 15,
+        unitOfMeasurement: 'pcs',
+        initialStock: 0,
+        reorderLevel: 5,
+      },
+      admin
+    );
+
+    const list = await sqliteRepositories.inventory.getAll({ categoryId: cat.id });
+    assert.deepEqual(
+      list.map((p) => p.sku),
+      ['RST-04', 'RST-03', 'RST-02', 'RST-01']
+    );
+  });
 });

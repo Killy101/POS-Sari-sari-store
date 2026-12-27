@@ -1,6 +1,6 @@
 import { History, Trash2 } from 'lucide-react';
 import type { ProductWithInventory } from '@/types/models';
-import { formatDateTime, formatStockWithPacks } from '@/lib/utils';
+import { cn, formatDateTime, formatStockWithPacks } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { StockStatusBadge } from '@/components/ui/status-badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -58,7 +58,13 @@ export function InventoryTable({
       </TableHeader>
       <TableBody>
         {items.map((item) => (
-          <TableRow key={item.id}>
+          <TableRow
+            key={item.id}
+            className={cn(
+              item.stockStatus === 'out_of_stock' && 'bg-red-50/45 hover:bg-red-50/75',
+              item.stockStatus === 'low_stock' && 'bg-amber-50/35 hover:bg-amber-50/65'
+            )}
+          >
             {isAdmin && (
               <TableCell>
                 <input

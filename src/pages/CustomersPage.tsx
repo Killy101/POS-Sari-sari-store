@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { BookPlus, Plus, Search, Trash2, Users, X } from 'lucide-react';
+import { Plus, Search, Trash2, Users, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { CustomerWithStats } from '@/types/models';
 import { repositories } from '@/data/repositories';
@@ -34,7 +34,6 @@ import { CustomersTable } from '@/components/customers/CustomersTable';
 import { CustomerFormDialog } from '@/components/customers/CustomerFormDialog';
 import { CustomerLedgerDialog } from '@/components/customers/CustomerLedgerDialog';
 import { CustomerUtangPayModal } from '@/components/customers/CustomerUtangPayModal';
-import { CustomerManualUtangModal } from '@/components/customers/CustomerManualUtangModal';
 
 export function CustomersPage() {
   const navigate = useNavigate();
@@ -59,7 +58,6 @@ export function CustomersPage() {
   const [initialUtangNotes, setInitialUtangNotes] = useState('');
   const [ledgerCustomer, setLedgerCustomer] = useState<CustomerWithStats | null>(null);
   const [payCustomer, setPayCustomer] = useState<CustomerWithStats | null>(null);
-  const [manualUtangOpen, setManualUtangOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [softDeleteIds, setSoftDeleteIds] = useState<string[] | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -262,31 +260,20 @@ export function CustomersPage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {isAdmin && (
-              <>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setTrashOpen(true)}
-                  title="View soft-deleted customers"
-                >
-                  <Trash2 className="h-4 w-4 text-red-600" />
-                  Trash
-                  {deletedCustomers.length > 0 && (
-                    <Badge variant="secondary" className="ml-1 px-1.5 py-0 font-mono text-[10px]">
-                      {deletedCustomers.length}
-                    </Badge>
-                  )}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={allCustomers.length === 0}
-                  onClick={() => setManualUtangOpen(true)}
-                >
-                  <BookPlus className="h-4 w-4" />
-                  Add Manual Utang
-                </Button>
-              </>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setTrashOpen(true)}
+                title="View soft-deleted customers"
+              >
+                <Trash2 className="h-4 w-4 text-red-600" />
+                Trash
+                {deletedCustomers.length > 0 && (
+                  <Badge variant="secondary" className="ml-1 px-1.5 py-0 font-mono text-[10px]">
+                    {deletedCustomers.length}
+                  </Badge>
+                )}
+              </Button>
             )}
             <Button size="sm" onClick={openCreate}>
               <Plus className="h-4 w-4" />
@@ -482,18 +469,6 @@ export function CustomersPage() {
 
       {isAdmin && (
         <>
-          <CustomerManualUtangModal
-            open={manualUtangOpen}
-            onOpenChange={setManualUtangOpen}
-            customers={allCustomers}
-            symbol={symbol}
-            user={user}
-            onRecorded={async () => {
-              bumpDataVersion();
-              await loadCustomers();
-            }}
-          />
-
           <ConfirmDialog
             open={Boolean(softDeleteIds?.length)}
             onOpenChange={(open) => {

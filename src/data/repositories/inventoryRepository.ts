@@ -31,10 +31,13 @@ export const inventoryRepository: InventoryRepository = {
     }
 
     return list.sort((a, b) => {
-      // Sort out_of_stock and low_stock first for quick operational visibility
+      // Sort out_of_stock first, then low_stock (lowest quantity first), then in_stock.
       const rank = { out_of_stock: 0, low_stock: 1, in_stock: 2 };
       if (rank[a.stockStatus] !== rank[b.stockStatus]) {
         return rank[a.stockStatus] - rank[b.stockStatus];
+      }
+      if (a.quantityOnHand !== b.quantityOnHand) {
+        return a.quantityOnHand - b.quantityOnHand;
       }
       return a.name.localeCompare(b.name);
     });

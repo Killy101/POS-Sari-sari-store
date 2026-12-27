@@ -117,8 +117,22 @@ export function InventoryPage() {
   }, [loadInventory, dataVersion]);
 
   const filteredItems = useMemo(() => {
-    if (unitFilter === 'all') return items;
-    return items.filter((item) => item.packagingType === unitFilter);
+    const base =
+      unitFilter === 'all' ? items : items.filter((item) => item.packagingType === unitFilter);
+    const rank: Record<StockStatus, number> = {
+      out_of_stock: 0,
+      low_stock: 1,
+      in_stock: 2,
+    };
+    return [...base].sort((a, b) => {
+      if (rank[a.stockStatus] !== rank[b.stockStatus]) {
+        return rank[a.stockStatus] - rank[b.stockStatus];
+      }
+      if (a.quantityOnHand !== b.quantityOnHand) {
+        return a.quantityOnHand - b.quantityOnHand;
+      }
+      return a.name.localeCompare(b.name);
+    });
   }, [items, unitFilter]);
 
   const pagination = usePagination(filteredItems, 20, [
@@ -321,29 +335,57 @@ export function InventoryPage() {
       />
 
       <div className="grid shrink-0 gap-2.5 sm:grid-cols-3">
-        <StatCard
-          compact
-          title="Total Units on Hand"
-          value={formatNumber(totalUnits)}
-          subtitle={`Across ${allItems.length} tracked SKUs`}
-          icon={Boxes}
-        />
-        <StatCard
-          compact
-          title="Low Stock Items"
-          value={formatNumber(lowCount)}
-          subtitle="At or below reorder threshold"
-          icon={AlertTriangle}
-          tone="warning"
-        />
-        <StatCard
-          compact
-          title="Out of Stock Items"
-          value={formatNumber(outCount)}
-          subtitle="Requires replenishment"
-          icon={PackageX}
-          tone="destructive"
-        />
+        <button
+          type="button"
+          onClick={() => setStockFilter('all')}
+          className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+        >
+          <StatCard
+            compact
+            title="Total Units on Hand"
+            value={formatNumber(totalUnits)}
+            subtitle={`Across ${allItems.length} tracked SKUs`}
+            icon={Boxes}
+          />
+        </button>
+        <button
+          type="button"
+          onClick={() => setStockFilter((prev) => (prev === 'low_stock' ? 'all' : 'low_stock'))}
+          className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+        >
+          <StatCard
+            compact
+            title="Low Stock Items"
+            value={formatNumber(lowCount)}
+            subtitle={
+              stockFilter === 'low_stock'
+                ? 'Filtered · click to show all'
+                : 'Click to filter low stock'
+            }
+            icon={AlertTriangle}
+            tone="warning"
+          />
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            setStockFilter((prev) => (prev === 'out_of_stock' ? 'all' : 'out_of_stock'))
+          }
+          className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+        >
+          <StatCard
+            compact
+            title="Out of Stock Items"
+            value={formatNumber(outCount)}
+            subtitle={
+              stockFilter === 'out_of_stock'
+                ? 'Filtered · click to show all'
+                : 'Shown first · click to filter'
+            }
+            icon={PackageX}
+            tone="destructive"
+          />
+        </button>
       </div>
 
       <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">

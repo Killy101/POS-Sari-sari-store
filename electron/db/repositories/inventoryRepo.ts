@@ -22,6 +22,9 @@ export const sqliteInventoryRepo: InventoryRepository = {
       if (rank[a.stockStatus] !== rank[b.stockStatus]) {
         return rank[a.stockStatus] - rank[b.stockStatus];
       }
+      if (a.quantityOnHand !== b.quantityOnHand) {
+        return a.quantityOnHand - b.quantityOnHand;
+      }
       return a.name.localeCompare(b.name);
     });
   },
